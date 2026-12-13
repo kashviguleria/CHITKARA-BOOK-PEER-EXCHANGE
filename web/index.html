@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chitkara University — Peer-to-Peer Book Exchange</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="brand-badge">CHITKARA UNIVERSITY</span>
+      <h1>Peer-to-Peer Book Exchange & Digital Library</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="banner">{{BANNER}}</p>
+    <div class="auth-grid">
+      <section class="card">
+        <h2>Student Portal Login</h2>
+        <p class="hint">Demo IDs: <code>2410990101</code> (CSE) or <code>2410990205</code> (ECE) | Password: <code>pass123</code></p>
+        <form method="POST" action="/">
+          <input type="hidden" name="action" value="login">
+          <label>Chitkara University ID</label>
+          <input type="text" name="studentId" placeholder="e.g., 2410990101" required>
+          <label>Password</label>
+          <input type="password" name="password" placeholder="Enter your portal password" required>
+          <button type="submit" class="btn">Access Library Index</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>New Student Registration</h2>
+        <form method="POST" action="/">
+          <input type="hidden" name="action" value="register">
+          <label>Chitkara College ID</label>
+          <input type="text" name="studentId" placeholder="e.g., 2410990150" required>
+          <label>Full Name</label>
+          <input type="text" name="name" placeholder="Your Full Name" required>
+          <label>Chitkara Email</label>
+          <input type="email" name="email" placeholder="name@chitkara.edu.in" required>
+          <label>Academic Stream</label>
+          <select name="stream">
+            <option value="CSE">Computer Science (CSE)</option>
+            <option value="ECE">Electronics & Comm. (ECE)</option>
+            <option value="ME">Mechanical Engineering (ME)</option>
+            <option value="BBA">Business Administration (BBA)</option>
+          </select>
+          <label>Create Password</label>
+          <input type="password" name="password" required>
+          <button type="submit" class="btn sec">Register Student ID</button>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

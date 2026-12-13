@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Library Index — Chitkara Book Exchange</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="brand-badge">CHITKARA LIBRARY</span>
+      <h1>Peer-to-Peer Book Exchange & E-Book Portal</h1>
+    </div>
+    <div class="user-pill">
+      <strong>{{USER_NAME}}</strong> ({{USER_STREAM}})
+      <a href="/" class="logout">Logout</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="banner">{{BANNER}}</p>
+
+    <section class="tracker-grid">
+
+      <a href="/dashboard?view=all&stream={{ACTIVE_STREAM}}" class="stat-link">
+        <div class="stat-card {{ALL_ACTIVE}}">
+          <div class="stat-label">Total Indexed Books</div>
+          <div class="stat-value">{{TOTAL_BOOKS}}</div>
+        </div>
+      </a>
+
+      <a href="/dashboard?view=available&stream={{ACTIVE_STREAM}}" class="stat-link">
+        <div class="stat-card green {{AVAILABLE_ACTIVE}}">
+          <div class="stat-label">Available Offline Now</div>
+          <div class="stat-value">{{AVAIL_BOOKS}}</div>
+        </div>
+      </a>
+
+      <a href="/dashboard?view=borrowed&stream={{ACTIVE_STREAM}}" class="stat-link">
+        <div class="stat-card red {{BORROWED_ACTIVE}}">
+          <div class="stat-label">Checked Out / Borrowed</div>
+          <div class="stat-value">{{BORROWED_BOOKS}}</div>
+        </div>
+      </a>
+
+      <a href="/dashboard?view=ebooks&stream={{ACTIVE_STREAM}}" class="stat-link">
+        <div class="stat-card blue {{EBOOK_ACTIVE}}">
+          <div class="stat-label">E-Books Online (24/7)</div>
+          <div class="stat-value">{{EBOOK_BOOKS}}</div>
+        </div>
+      </a>
+
+    </section>
+
+    <section class="card">
+      <div class="tabs">
+        <a href="/dashboard?stream={{USER_STREAM}}&view={{ACTIVE_VIEW}}" class="tab">My Stream ({{USER_STREAM}})</a>
+        <a href="/dashboard?stream=ALL&view={{ACTIVE_VIEW}}" class="tab">All Streams</a>
+        <a href="/dashboard?stream=CSE&view={{ACTIVE_VIEW}}" class="tab">CSE</a>
+        <a href="/dashboard?stream=ECE&view={{ACTIVE_VIEW}}" class="tab">ECE</a>
+        <a href="/dashboard?stream=ME&view={{ACTIVE_VIEW}}" class="tab">ME</a>
+        <a href="/dashboard?stream=BBA&view={{ACTIVE_VIEW}}" class="tab">BBA</a>
+      </div>
+
+      <form method="GET" action="/dashboard" class="search-bar">
+        <input type="hidden" name="stream" value="{{ACTIVE_STREAM}}">
+        <input type="hidden" name="view" value="{{ACTIVE_VIEW}}">
+        <input type="text" name="q" value="{{SEARCH_QUERY}}"
+          placeholder="Search by book title, author, or subject...">
+        <button type="submit" class="btn">Search Catalog</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>{{LIST_HEADING}}</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Book Details</th>
+            <th>Stream</th>
+            <th>Offline Availability & Due Date</th>
+            <th>Digital Fallback</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>{{BOOK_ROWS}}</tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Contribute a Book to Chitkara Peer Exchange</h2>
+
+      <form method="POST" action="/dashboard" class="add-grid">
+        <input type="hidden" name="action" value="add">
+        <input type="text" name="title" placeholder="Book Title" required>
+        <input type="text" name="author" placeholder="Author Name" required>
+        <input type="text" name="subject" placeholder="Subject (e.g., Java, DBMS)" required>
+
+        <select name="stream">
+          <option value="CSE">CSE</option>
+          <option value="ECE">ECE</option>
+          <option value="ME">Mechanical</option>
+          <option value="BBA">BBA</option>
+        </select>
+
+        <input type="text" name="ebook"
+          placeholder="E-Book Summary / Key Chapters / Link" required>
+
+        <button type="submit" class="btn">Publish to Index</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
